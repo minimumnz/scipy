@@ -1756,6 +1756,8 @@ def wiener(im, mysize=None, noise=None):
     xp = array_namespace(im)
 
     im = xp.asarray(im)
+    if xp.isdtype(im.dtype, "integral"):
+        im = xp.astype(im, xp.asarray(1.0).dtype)
     if mysize is None:
         mysize = [3] * im.ndim
     mysize_arr = xp.asarray(mysize)

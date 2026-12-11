@@ -1370,6 +1370,14 @@ class TestWiener:
         assert_array_almost_equal(signal.wiener(g), h, decimal=6)
         assert_array_almost_equal(signal.wiener(g, mysize=3), h, decimal=6)
 
+    @pytest.mark.parametrize("dtype", ["uint8", "int16"])
+    def test_integer_squares(self, xp, dtype):
+        # Squaring 255 overflows both uint8 and int16 before averaging.
+        values = [255, 1, 1]
+        x = xp.asarray(values, dtype=getattr(xp, dtype))
+        expected = signal.wiener(xp.asarray(values, dtype=xp.float64))
+        xp_assert_close(signal.wiener(x), expected, check_dtype=False, rtol=1e-5)
+
 
 padtype_options = ["mean", "median", "minimum", "maximum", "line"]
 padtype_options += _upfirdn_modes
